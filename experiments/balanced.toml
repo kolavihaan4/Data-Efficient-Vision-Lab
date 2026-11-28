@@ -1,0 +1,23 @@
+# Baseline: the full EuroSAT pool, a perfect annotator.
+name = "balanced"
+dataset = "eurosat"
+strategies = ["random", "least_confidence", "margin", "entropy", "kcenter"]
+seeds = [0, 1, 2, 3, 4]
+
+[budget]
+initial = 100      # labels before the first round
+batch = 100        # labels added per round
+final = 2000       # stop once this many are labelled
+
+[pool]
+test_fraction = 0.2
+split_seed = 1234  # fixes the pool/test split for every run
+imbalance_ratio = 1.0
+label_noise = 0.0
+
+[train]
+epochs = 30
+min_steps = 300
+batch_size = 64
+lr = 0.001
+weight_decay = 0.0005

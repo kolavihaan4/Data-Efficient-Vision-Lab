@@ -1,0 +1,36 @@
+# data and caches are downloaded, never committed
+data/
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# local settings
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# results/ IS committed: the raw per-run JSON is the evidence behind the README
+
+# output of scripts/check_mac.command
+.check/
+check_log.txt

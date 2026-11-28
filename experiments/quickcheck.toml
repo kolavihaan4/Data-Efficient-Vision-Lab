@@ -1,0 +1,25 @@
+# A short run on the real EuroSAT data: 3 strategies, 1 seed, 3 rounds.
+# Proves the download, the GPU path and every kind of strategy work on this machine,
+# and gives a timing to estimate the full experiments from. Not a result.
+name = "quickcheck"
+dataset = "eurosat"
+strategies = ["random", "margin", "kcenter"]
+seeds = [0]
+
+[budget]
+initial = 100
+batch = 100
+final = 300
+
+[pool]
+test_fraction = 0.2
+split_seed = 1234
+imbalance_ratio = 1.0
+label_noise = 0.0
+
+[train]
+epochs = 30
+min_steps = 300
+batch_size = 64
+lr = 0.001
+weight_decay = 0.0005

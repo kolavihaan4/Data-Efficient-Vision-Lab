@@ -1,0 +1,24 @@
+# CPU-sized, paired five-seed benchmark on the full EuroSAT RGB pool.
+# This is a separate study protocol from the planned 2,000-label experiments.
+name = "short_benchmark"
+dataset = "eurosat"
+strategies = ["random", "least_confidence", "margin", "entropy", "kcenter"]
+seeds = [0, 1, 2, 3, 4]
+
+[budget]
+initial = 100
+batch = 100
+final = 300
+
+[pool]
+test_fraction = 0.2
+split_seed = 1234
+imbalance_ratio = 1.0
+label_noise = 0.0
+
+[train]
+epochs = 6
+min_steps = 60
+batch_size = 32
+lr = 0.001
+weight_decay = 0.0005

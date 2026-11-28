@@ -1,0 +1,24 @@
+# Exploratory benchmark on all EuroSAT RGB images, not the full study.
+# A single seed and a smaller training budget keep the pilot suitable for CPU.
+name = "pilot"
+dataset = "eurosat"
+strategies = ["random", "margin", "kcenter"]
+seeds = [0]
+
+[budget]
+initial = 100
+batch = 100
+final = 300
+
+[pool]
+test_fraction = 0.2
+split_seed = 1234
+imbalance_ratio = 1.0
+label_noise = 0.0
+
+[train]
+epochs = 6
+min_steps = 60
+batch_size = 32
+lr = 0.001
+weight_decay = 0.0005

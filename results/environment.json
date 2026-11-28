@@ -1,0 +1,30 @@
+{
+  "scope": "Verified local runtime for the Nov 28, 2026 EuroSAT RGB CPU runs",
+  "python": "3.12.14",
+  "system": "Darwin",
+  "system_version": "27.3",
+  "machine": "arm64",
+  "device": "cpu",
+  "torch_num_threads": 3,
+  "thread_settings": {
+    "OMP_NUM_THREADS": 3,
+    "VECLIB_MAXIMUM_THREADS": 3,
+    "OPENBLAS_NUM_THREADS": 3
+  },
+  "dependencies": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0"
+  },
+  "dataset": {
+    "edition": "EuroSAT RGB",
+    "loader": "torchvision.datasets.EuroSAT",
+    "source": "https://huggingface.co/datasets/torchgeo/eurosat/resolve/c877bcd43f099cd0196738f714544e355477f3fd/EuroSAT.zip",
+    "archive_md5": "c8fa014336c82ac7804f0398fcb19387",
+    "archive_sha256": "8ebea626349354c5328b142b96d0430e647051f26efc2dc974c843f25ecf70bd"
+  }
+}

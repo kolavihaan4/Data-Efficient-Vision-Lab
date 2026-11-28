@@ -1,0 +1,24 @@
+# Tiny run on generated images. No download, finishes in well under a minute on CPU.
+# Used by the tests and CI to prove the whole pipeline runs; its numbers mean nothing.
+name = "smoke"
+dataset = "synthetic"
+strategies = ["random", "least_confidence", "margin", "entropy", "kcenter"]
+seeds = [0, 1]
+
+[budget]
+initial = 20
+batch = 20
+final = 60
+
+[pool]
+test_fraction = 0.2
+split_seed = 1234
+imbalance_ratio = 1.0
+label_noise = 0.0
+
+[train]
+epochs = 3
+min_steps = 20
+batch_size = 32
+lr = 0.001
+weight_decay = 0.0005

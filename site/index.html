@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how active learning changes the number of labels needed for satellite image classification.">
+  <title>Data-Efficient Vision Lab | Experiment viewer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#viewer">Skip to the viewer</a>
+<header class="nav shell">
+  <a class="brand" href="./" aria-label="Data-Efficient Vision Lab home"><span aria-hidden="true">◈</span> VISION LAB</a>
+  <nav aria-label="Page"><a href="#viewer">Explore runs</a><a href="#method">Method</a></nav>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow"><span aria-hidden="true"></span> ACTIVE LEARNING EXPERIMENT</p>
+      <h1 id="title">Which images are<br>worth <em>labeling?</em></h1>
+      <p class="lede">Compare how different ways of choosing training images affect a model’s accuracy as its labeling budget grows.</p>
+      <a class="jump" href="#viewer">Explore the learning curves <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <div class="target"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="orbit-caption"><span>ILLUSTRATION</span><span>01 / IMAGE SELECTION</span></div>
+    </div>
+  </section>
+  <section class="workspace" id="viewer" aria-labelledby="viewer-title">
+    <div class="workspace-head">
+      <div><p class="eyebrow">01 / ANALYSIS</p><h2 id="viewer-title">Experiment viewer</h2></div>
+      <div class="upload">
+        <div class="picker-row">
+          <span class="picker">
+            <label class="import" for="folder"><span aria-hidden="true">↥</span> Load experiment folder</label>
+            <input type="file" id="folder" webkitdirectory multiple aria-describedby="import-help">
+          </span>
+          <span class="picker">
+            <label class="import secondary" for="files">Load JSON files</label>
+            <input type="file" id="files" accept=".json,application/json" multiple aria-describedby="import-help">
+          </span>
+        </div>
+        <p id="import-help">Files stay in your browser.</p>
+      </div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+    <noscript><p class="caution">Enable JavaScript to load and compare run files. The experiment method is available below.</p></noscript>
+    <div class="empty" id="empty">
+      <div class="empty-icon" aria-hidden="true">⌁</div>
+      <h3>No runs loaded</h3>
+      <p>Choose one experiment folder or select its <code>seed*.json</code> files. The viewer only plots measured results.</p>
+      <span class="path">results/&lt;experiment&gt;/&lt;strategy&gt;/seed*.json</span>
+    </div>
+    <div id="results" hidden>
+      <div class="filter-bar">
+        <div><p class="eyebrow">LOADED EXPERIMENT</p><h3 id="experiment"></h3><p id="context" class="context"></p></div>
+        <div class="filter-controls"><label for="metric">Metric</label><select id="metric"><option value="test_accuracy">Test accuracy</option><option value="test_macro_f1">Macro F1</option></select></div>
+      </div>
+      <p id="caution" class="caution" hidden></p>
+      <fieldset class="series"><legend>Show strategies</legend><div id="strategies"></div></fieldset>
+      <figure>
+        <div class="chart-scroll"><svg id="chart" viewBox="0 0 800 365" role="img" aria-label="Metric by labeled image count. Exact values appear in the table below."></svg></div>
+        <figcaption id="caption"></figcaption>
+      </figure>
+      <details open class="values"><summary>Measured values</summary><div class="table-scroll"><table><caption id="table-caption" class="sr"></caption><thead></thead><tbody></tbody></table></div></details>
+    </div>
+  </section>
+  <section class="method" id="method" aria-labelledby="method-title">
+    <p class="eyebrow">02 / PROTOCOL</p><h2 id="method-title">A fair comparison</h2>
+    <div class="steps">
+      <article><p>01</p><h3>Start together</h3><p>For each seed, every strategy starts with the same labeled images from the training pool.</p></article>
+      <article><p>02</p><h3>Choose, then train</h3><p>Each strategy picks more images from the pool. The model starts fresh at every label budget.</p></article>
+      <article><p>03</p><h3>Measure on unseen data</h3><p>Every round is scored on a held-out split. Test labels do not guide image selection or training.</p></article>
+    </div>
+    <details class="guide">
+      <summary>What do the strategies and scores mean?</summary>
+      <dl>
+        <dt>Random</dt><dd>Pick examples at random. This is the baseline.</dd>
+        <dt>Least confidence</dt><dd>Pick examples where the model is least confident in its top prediction.</dd>
+        <dt>Margin</dt><dd>Pick examples where the model’s two most likely predictions are close.</dd>
+        <dt>Entropy</dt><dd>Pick examples where the model spreads its predictions across several classes.</dd>
+        <dt>K-center</dt><dd>Pick examples the model sees as different from the images already selected.</dd>
+        <dt>Test accuracy</dt><dd>Percentage of held-out images classified correctly.</dd>
+        <dt>Macro F1</dt><dd>Compute an F1 score for every class, then average them equally. This gives rare classes the same weight as common ones.</dd>
+      </dl>
+    </details>
+  </section>
+</main>
+<footer class="shell">Data-Efficient Vision Lab <span>Open-source experiment viewer</span></footer>
+</body>
+</html>

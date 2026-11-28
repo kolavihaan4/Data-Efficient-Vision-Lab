@@ -1,0 +1,25 @@
+# Same EuroSAT split, strategies, five seeds, label grid, and batch size as
+# short_benchmark.toml. Only the number of training updates per round changes.
+# This is a compute-sensitivity follow-up, not a geography-independent holdout.
+name = "compute_sensitivity"
+dataset = "eurosat"
+strategies = ["random", "least_confidence", "margin", "entropy", "kcenter"]
+seeds = [0, 1, 2, 3, 4]
+
+[budget]
+initial = 100
+batch = 100
+final = 300
+
+[pool]
+test_fraction = 0.2
+split_seed = 1234
+imbalance_ratio = 1.0
+label_noise = 0.0
+
+[train]
+epochs = 6
+min_steps = 300
+batch_size = 32
+lr = 0.001
+weight_decay = 0.0005

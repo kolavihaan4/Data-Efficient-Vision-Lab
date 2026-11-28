@@ -1,0 +1,160 @@
+# Data-Efficient Vision Lab
+
+[![CI](https://github.com/kolavihaan4/Data-Efficient-Vision-Lab/actions/workflows/ci.yml/badge.svg)](https://github.com/kolavihaan4/Data-Efficient-Vision-Lab/actions/workflows/ci.yml)
+
+**Can a model reach the same accuracy with fewer labeled satellite images if it chooses which images to label next?**
+
+This lab compares five ways to select training images on EuroSAT. It measures test
+accuracy and macro F1 as the labeling budget grows. If random selection wins, that
+counts as a result, too.
+
+## Results
+
+On the [EuroSAT pilot](results/pilot/summary.md), at **300 labeled images**,
+margin sampling reached **61.20%** test accuracy, random reached **59.31%**,
+and k-center reached **46.56%**. This is **one seed**, so the pilot verifies
+the pipeline but does not establish a strategy advantage or label savings.
+
+![EuroSAT pilot accuracy over 100, 200, and 300 labeled images for three strategies](results/pilot/curves.png)
+
+See the [results index](results/) for the raw records and the limits of each run.
+Verify the checked-in pilot and quickcheck evidence without downloading EuroSAT:
+
+```bash
+python3 scripts/verify_release.py --experiment pilot --experiment quickcheck
+```
+
+Explore completed runs in the browser:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open <http://localhost:8000>. To compare your own runs, import the CLI's
+`seed*.json` result files. Imports stay in the browser.
+
+## Run it yourself
+
+Python 3.12 is recommended. On a Mac, `scripts/check_mac.command` installs dependencies,
+runs lint and tests, and checks training and reporting on generated images. Add
+`--quickcheck` to exercise the real EuroSAT path, too.
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -e '.[dev]'
+ruff check .
+python -m pytest -q
+
+# Synthetic pipeline check; not a EuroSAT result.
+vision-lab run experiments/smoke.toml --device cpu --out .check/manual
+vision-lab report .check/manual/smoke
+
+# Real EuroSAT, three strategies, one seed, 100–300 labels.
+vision-lab run experiments/pilot.toml
+vision-lab report results/pilot
+```
+
+Without uv, use `python3.12 -m venv .venv`, activate it, and use
+`python -m pip install -e '.[dev]'`. The default device is auto-selected. Use
+`--device cpu`, `--device cuda`, or `--device mps` where available. EuroSAT downloads
+once through torchvision (about 90 MB compressed) and is not included in this repository.
+
+### Full benchmark
+
+```bash
+vision-lab run experiments/balanced.toml      # 5 strategies × 5 seeds
+vision-lab report results/balanced
+```
+
+For a shorter first pass, use `experiments/quickcheck.toml` or supply `--seeds 0`
+to run one seed of the full configuration. An experiment saves each completed
+strategy/seed pair and can resume from those files. Use a new output directory
+when changing the protocol or moving between computers.
+
+### Google Colab (optional CUDA runtime)
+
+The [Colab notebook](notebooks/run_on_colab.ipynb) uses the same CLI. From the
+repository root, run:
+
+```bash
+python3 scripts/make_colab_bundle.py data-efficient-vision-lab-colab.zip
+```
+
+Open [Google Colab](https://colab.research.google.com/) in Chrome. Upload the
+notebook, choose a GPU under **Runtime → Change runtime type**, and upload the
+source ZIP when the notebook prompts for it. The ZIP contains source and experiment
+settings only. Free GPUs and runtime duration are [not guaranteed](https://research.google.com/colaboratory/faq.html).
+Download completed run records before disconnecting.
+
+## How the comparison works
+
+```mermaid
+flowchart LR
+    A[EuroSAT RGB] --> B[Stratified pool and test split]
+    B --> C[Shared starting labels per seed]
+    B --> H[Held-out test tiles]
+    C --> D[Train a fresh CNN]
+    D --> E[Choose a batch from the remaining pool]
+    E --> F[Reveal labels and increase the budget]
+    F --> D
+    D --> G[Score accuracy and macro F1]
+    H --> G
+    G --> I[Per-seed JSON, reports, viewer]
+```
+
+1. Split EuroSAT into an unlabeled pool and a held-out test set. Each strategy starts
+   from the same 100 labeled images within each seed.
+2. Train the same small residual CNN from scratch at every budget. The model is
+   seeded identically for all strategies in a given round and seed.
+3. Choose the next 100 images from the pool, reveal only their labels, and repeat.
+   The held-out test set is scored but never used to choose images or tune the run.
+4. Compare learning curves over matched budgets and seeds. Macro F1 weights each
+   class equally, which makes it useful when some classes are rare.
+
+| Strategy | What it picks |
+| --- | --- |
+| Random | A random batch. This is the baseline. |
+| Least confidence | Images with the lowest top prediction score. |
+| Margin | Images whose top two predictions are closest. |
+| Entropy | Images with uncertainty spread over multiple classes. |
+| K-center | Images far from those already selected, using the model’s features. |
+
+The main `balanced` configuration uses the **unmodified** EuroSAT pool; it
+does not equalize class frequencies. Separate `imbalanced` and `noisy` settings
+test a long-tailed pool and simulated annotator mistakes. They do not replace the baseline.
+
+## What this does not prove
+
+- The split holds out random tiles by class, not entire regions. Accuracy on new
+  locations is not established, and nearby tiles may be correlated.
+- A single seed can confirm the pipeline runs but cannot establish an advantage.
+  Variability across seeds is not a confidence interval, and a difference is not
+  automatically statistically significant.
+- One dataset, a small CNN, and simulated labeling do not capture real annotation cost
+  or guarantee the results will carry over to another model or task.
+- Device and library differences can affect reproducibility. Compare strategies
+  using the same protocol and runtime.
+
+## Repository map
+
+- [Architecture and decisions](docs/ARCHITECTURE.md): pipeline and reproducibility.
+- [Related work](docs/RELATED_WORK.md): how comparable projects run and report their experiments.
+- [Experiments](experiments/): TOML settings for each experiment.
+- [Source](src/vision_lab/), [tests](tests/), and [CI](.github/workflows/): install,
+  run, and validate the project.
+- [Results](results/) and [viewer](site/): evidence and visualization.
+
+## Sources and license
+
+The RGB edition of [EuroSAT](https://github.com/phelber/EuroSAT) contains 27,000
+Sentinel-2 images across 10 classes. See the [EuroSAT paper](https://arxiv.org/abs/1709.00029)
+and [torchvision dataset docs](https://docs.pytorch.org/vision/main/generated/torchvision.datasets.EuroSAT.html).
+The [author archive](https://doi.org/10.5281/zenodo.7711810) lists MIT with
+[Copernicus Sentinel terms](https://ewds.climate.copernicus.eu/licences/ec-sentinel)
+for the imagery. If using EuroSAT in your research, cite
+[Helber et al., 2019](https://doi.org/10.1109/JSTARS.2019.2918242) and
+[Helber et al., IGARSS 2018](https://doi.org/10.1109/IGARSS.2018.8519248).
+The k-center strategy follows [Sener and Savarese, ICLR 2018](https://arxiv.org/abs/1708.00489).
+
+The project code is [MIT](LICENSE). Dataset imagery is not redistributed.
