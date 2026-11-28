@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Measures how the choice of which images to label changes the number of human labels an image classifier needs."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT"
+license = "PolyForm-Noncommercial-1.0.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Vihaan Kola" }]
 dependencies = [

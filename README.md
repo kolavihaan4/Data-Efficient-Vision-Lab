@@ -186,4 +186,11 @@ for the imagery. If using EuroSAT in your research, cite
 [Helber et al., IGARSS 2018](https://doi.org/10.1109/IGARSS.2018.8519248).
 The k-center strategy follows [Sener and Savarese, ICLR 2018](https://arxiv.org/abs/1708.00489).
 
-The project code is [MIT](LICENSE). Dataset imagery is not redistributed.
+The project code in current and future versions is licensed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). It permits noncommercial
+use, including learning and research, and includes specific permissions for
+educational institutions, public research organizations, and other covered
+organizations. Commercial use outside those permissions requires a separate
+license. This change does not revoke MIT permissions already granted on
+earlier versions. EuroSAT retains its separate terms, and dataset imagery
+is not redistributed here.
