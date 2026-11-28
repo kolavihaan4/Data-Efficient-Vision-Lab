@@ -25,16 +25,32 @@ general 33% savings guarantee. Margin needed 300 labels to match random's accura
 [Accuracy report](results/short_benchmark/summary.md) ·
 [Macro F1 report](results/short_benchmark/summary_macro_f1.md)
 
+### Does the result hold with longer training?
+
+We repeated all 25 matched runs, changing only the minimum training updates
+per round from 60 to 300. At **300 labels**, margin averaged **74.94%**
+accuracy versus **71.83%** for random. Margin scored higher than random on
+accuracy and macro F1 at 300 labels in all five matched seeds in both settings.
+But in the longer run it did **not** reach either random-baseline target at
+200 labels. The apparent macro F1 label saving did not hold when we changed
+the training budget.
+
+![EuroSAT accuracy versus labeled images for five strategies with at least 300 training updates per round](results/compute_sensitivity/curves.png)
+
+[Longer-training macro F1 graph](results/compute_sensitivity/curves_macro_f1.png) ·
+[Accuracy report](results/compute_sensitivity/summary.md) ·
+[Macro F1 report](results/compute_sensitivity/summary_macro_f1.md)
+
 The bands show variability across seeds on the **same** split, not confidence
 intervals. The [pilot](results/pilot/summary.md) and
 [quickcheck](results/quickcheck/summary.md) each use a single seed and verify
-the real-data path. The 2,000-label study is a separate configuration.
+the real-data path. The full 2,000-label study is a separate configuration and has not been run.
 
 See the [results index](results/) for the underlying run records.
 Verify the checked-in runs without downloading EuroSAT:
 
 ```bash
-python3 scripts/verify_release.py --experiment pilot --experiment quickcheck --experiment short_benchmark
+python3 scripts/verify_release.py --experiment pilot --experiment quickcheck --experiment short_benchmark --experiment compute_sensitivity
 ```
 
 Explore completed runs in the browser:
@@ -43,7 +59,7 @@ Explore completed runs in the browser:
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Open <http://localhost:8000>. To compare your own runs, import the CLI's
+Open <http://localhost:8000>. The viewer starts with the verified longer-training results. To compare your own runs, import the CLI's
 `seed*.json` result files. Imports stay in the browser.
 
 ## Run it yourself

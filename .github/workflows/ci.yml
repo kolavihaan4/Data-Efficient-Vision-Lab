@@ -75,5 +75,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-      - name: Check the pilot and quickcheck artifacts without downloading or training
-        run: python scripts/verify_release.py --experiment pilot --experiment quickcheck
+      - name: Check all published evidence without downloading or training
+        run: >-
+          python scripts/verify_release.py --experiment pilot --experiment quickcheck
+          --experiment short_benchmark --experiment compute_sensitivity

@@ -1,0 +1,192 @@
+{
+  "experiment": "compute_sensitivity",
+  "protocol": {
+    "version": 1,
+    "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+    "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+    "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+    "class_names": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "label_counts": [
+      100,
+      200,
+      300
+    ],
+    "config": {
+      "name": "compute_sensitivity",
+      "dataset": "eurosat",
+      "budget": {
+        "initial": 100,
+        "batch": 100,
+        "final": 300
+      },
+      "pool": {
+        "test_fraction": 0.2,
+        "split_seed": 1234,
+        "imbalance_ratio": 1.0,
+        "label_noise": 0.0
+      },
+      "train": {
+        "epochs": 6,
+        "min_steps": 300,
+        "batch_size": 32,
+        "lr": 0.001,
+        "weight_decay": 0.0005
+      }
+    },
+    "backend": {
+      "device": "cpu",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "python": "3.12.14",
+      "machine": "arm64",
+      "torch_num_threads": 3
+    }
+  },
+  "strategy": "least_confidence",
+  "seed": 0,
+  "config": {
+    "name": "compute_sensitivity",
+    "dataset": "eurosat",
+    "strategies": [
+      "random",
+      "least_confidence",
+      "margin",
+      "entropy",
+      "kcenter"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "budget": {
+      "initial": 100,
+      "batch": 100,
+      "final": 300
+    },
+    "pool": {
+      "test_fraction": 0.2,
+      "split_seed": 1234,
+      "imbalance_ratio": 1.0,
+      "label_noise": 0.0
+    },
+    "train": {
+      "epochs": 6,
+      "min_steps": 300,
+      "batch_size": 32,
+      "lr": 0.001,
+      "weight_decay": 0.0005
+    }
+  },
+  "pool_size": 21600,
+  "test_size": 5400,
+  "pool_per_class": [
+    2400,
+    2400,
+    2400,
+    2000,
+    2000,
+    1600,
+    2000,
+    2400,
+    2000,
+    2400
+  ],
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "environment": {
+    "device": "cpu",
+    "torch": "2.15.0",
+    "python": "3.12.14",
+    "platform": "macOS-27.3-arm64-arm-64bit"
+  },
+  "wall_seconds": 88.7,
+  "rounds": [
+    {
+      "n_labeled": 100,
+      "labeled_indices_sha256": "138945027931717c3e8f21db40cb9fcf95b58aa25fc5f462c16607cf9fa87ba7",
+      "test_accuracy": 0.5861111111111111,
+      "test_macro_f1": 0.5605135643712923,
+      "labeled_per_class": [
+        17,
+        7,
+        10,
+        8,
+        14,
+        10,
+        8,
+        7,
+        6,
+        13
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 14.671,
+      "query_seconds": 14.47
+    },
+    {
+      "n_labeled": 200,
+      "labeled_indices_sha256": "5fc2503cf99d8b3aa676d65ade548d6395f4c59904188e571f3fb5c32c0f9380",
+      "test_accuracy": 0.6811111111111111,
+      "test_macro_f1": 0.6748718309725773,
+      "labeled_per_class": [
+        23,
+        7,
+        14,
+        23,
+        15,
+        13,
+        13,
+        7,
+        72,
+        13
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 16.68,
+      "query_seconds": 14.521
+    },
+    {
+      "n_labeled": 300,
+      "labeled_indices_sha256": "d4ff88282156eecf0efa102485a5ca5483050f9f785f98aaebf2888faff97cdc",
+      "test_accuracy": 0.667962962962963,
+      "test_macro_f1": 0.6683680450500312,
+      "labeled_per_class": [
+        31,
+        8,
+        24,
+        62,
+        17,
+        16,
+        28,
+        16,
+        84,
+        14
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 17.436,
+      "query_seconds": 0.0
+    }
+  ]
+}
