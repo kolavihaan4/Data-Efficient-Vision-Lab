@@ -1,0 +1,110 @@
+[
+  {
+    "fold": 0,
+    "projection": "EPSG:3035",
+    "cell_size_m": 100000,
+    "buffer_m": 25000,
+    "minimum_center_distance_m": 25004.663,
+    "manifest_sha256": "f343591d22f4de111c60a5be5a707c97e6ed33b9212431915fa6fdd042f50414",
+    "pool_ids_sha256": "acfada1c4eec80792d1e23610f4dc60125e29b66cb12cc5486a7352da6807c5a",
+    "test_ids_sha256": "758412c04d4237400231af62308aa221688a4f2e406828140d3fa582d826134f",
+    "buffer_excluded": 3369,
+    "duplicate_excluded": 0,
+    "pool_per_class": [
+      1633,
+      2214,
+      2388,
+      1585,
+      1637,
+      1797,
+      1902,
+      1892,
+      1368,
+      1918
+    ],
+    "test_per_class": [
+      964,
+      563,
+      269,
+      597,
+      534,
+      125,
+      423,
+      633,
+      726,
+      463
+    ]
+  },
+  {
+    "fold": 1,
+    "projection": "EPSG:3035",
+    "cell_size_m": 100000,
+    "buffer_m": 25000,
+    "minimum_center_distance_m": 25010.294,
+    "manifest_sha256": "f343591d22f4de111c60a5be5a707c97e6ed33b9212431915fa6fdd042f50414",
+    "pool_ids_sha256": "74a1959c3f330918591a788b4dd44a117861a1da51d231e121dfafeb19592b67",
+    "test_ids_sha256": "7c084c96bbe3719dfb110396e29eb4bde879d93649d1b4e5b423f2ceccfd6b6a",
+    "buffer_excluded": 3786,
+    "duplicate_excluded": 0,
+    "pool_per_class": [
+      2296,
+      2128,
+      1539,
+      1822,
+      1732,
+      1404,
+      1154,
+      1908,
+      1936,
+      2165
+    ],
+    "test_per_class": [
+      230,
+      600,
+      905,
+      459,
+      508,
+      240,
+      689,
+      706,
+      386,
+      407
+    ]
+  },
+  {
+    "fold": 2,
+    "projection": "EPSG:3035",
+    "cell_size_m": 100000,
+    "buffer_m": 25000,
+    "minimum_center_distance_m": 25006.645,
+    "manifest_sha256": "f343591d22f4de111c60a5be5a707c97e6ed33b9212431915fa6fdd042f50414",
+    "pool_ids_sha256": "6a597af51b81ee6ca6f9e45867dfd3a2d702ee7bb036a1ad00f3a83b54ba17ff",
+    "test_ids_sha256": "c1018693c8ea0701958bf0d960ba449904e70d4b4dd88dfdf1c71c0e40f41d28",
+    "buffer_excluded": 3447,
+    "duplicate_excluded": 0,
+    "pool_per_class": [
+      1519,
+      2182,
+      2022,
+      1749,
+      1830,
+      1505,
+      2034,
+      2197,
+      1701,
+      1586
+    ],
+    "test_per_class": [
+      794,
+      527,
+      290,
+      485,
+      445,
+      314,
+      171,
+      556,
+      529,
+      1117
+    ]
+  }
+]

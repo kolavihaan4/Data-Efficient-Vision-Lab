@@ -1,0 +1,263 @@
+{
+  "experiment": "geographic_fold2",
+  "protocol": {
+    "version": 1,
+    "source_sha256": "6c2e07cdfedf24949822b51213e101c98abe083c1f28db0622eb86776258037a",
+    "pool_sha256": "aeb12a2b02e2b103e2dbe8c6bde0d89221a54ed0807f5b3e03d7f132a0a69652",
+    "test_sha256": "2b030c3d6a67ee6f7f424260f55303ea23d171d5e5e28ad5b1f425690ba1a73d",
+    "geographic": {
+      "fold": 2,
+      "projection": "EPSG:3035",
+      "cell_size_m": 100000,
+      "buffer_m": 25000,
+      "minimum_center_distance_m": 25006.645,
+      "manifest_sha256": "f343591d22f4de111c60a5be5a707c97e6ed33b9212431915fa6fdd042f50414",
+      "pool_ids_sha256": "6a597af51b81ee6ca6f9e45867dfd3a2d702ee7bb036a1ad00f3a83b54ba17ff",
+      "test_ids_sha256": "c1018693c8ea0701958bf0d960ba449904e70d4b4dd88dfdf1c71c0e40f41d28",
+      "buffer_excluded": 3447,
+      "duplicate_excluded": 0,
+      "pool_per_class": [
+        1519,
+        2182,
+        2022,
+        1749,
+        1830,
+        1505,
+        2034,
+        2197,
+        1701,
+        1586
+      ],
+      "test_per_class": [
+        794,
+        527,
+        290,
+        485,
+        445,
+        314,
+        171,
+        556,
+        529,
+        1117
+      ]
+    },
+    "class_names": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "label_counts": [
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "config": {
+      "name": "geographic_fold2",
+      "dataset": "eurosat",
+      "budget": {
+        "initial": 100,
+        "batch": 100,
+        "final": 500
+      },
+      "pool": {
+        "test_fraction": 0.2,
+        "split_seed": 1234,
+        "imbalance_ratio": 1.0,
+        "label_noise": 0.0
+      },
+      "train": {
+        "epochs": 6,
+        "min_steps": 300,
+        "batch_size": 32,
+        "lr": 0.001,
+        "weight_decay": 0.0005
+      }
+    },
+    "backend": {
+      "device": "cpu",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "python": "3.12.14",
+      "machine": "arm64",
+      "torch_num_threads": 6
+    }
+  },
+  "strategy": "margin",
+  "seed": 3,
+  "config": {
+    "name": "geographic_fold2",
+    "dataset": "eurosat",
+    "strategies": [
+      "random",
+      "margin"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "budget": {
+      "initial": 100,
+      "batch": 100,
+      "final": 500
+    },
+    "pool": {
+      "test_fraction": 0.2,
+      "split_seed": 1234,
+      "imbalance_ratio": 1.0,
+      "label_noise": 0.0
+    },
+    "train": {
+      "epochs": 6,
+      "min_steps": 300,
+      "batch_size": 32,
+      "lr": 0.001,
+      "weight_decay": 0.0005
+    }
+  },
+  "rounds": [
+    {
+      "n_labeled": 100,
+      "labeled_indices_sha256": "b5542f7da853f9a3c7bf3f9788280bb1805c228c3d62072f313b81d07f7511a6",
+      "test_accuracy": 0.6000382555470544,
+      "test_macro_f1": 0.577478215662847,
+      "labeled_per_class": [
+        7,
+        11,
+        14,
+        9,
+        9,
+        6,
+        16,
+        12,
+        9,
+        7
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 15.028,
+      "query_seconds": 11.231
+    },
+    {
+      "n_labeled": 200,
+      "labeled_indices_sha256": "844f89e81d3d52d0bf50f75364ee0697b9f85149a38a6b7feb3103810422cd68",
+      "test_accuracy": 0.6252869166029075,
+      "test_macro_f1": 0.6091708691208849,
+      "labeled_per_class": [
+        13,
+        18,
+        26,
+        31,
+        13,
+        12,
+        27,
+        17,
+        27,
+        16
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 16.794,
+      "query_seconds": 11.03
+    },
+    {
+      "n_labeled": 300,
+      "labeled_indices_sha256": "f26156c43d386484d7ec7f219eeb681e2519540ffe6a55984f7523a5d2a4094b",
+      "test_accuracy": 0.6954858454475898,
+      "test_macro_f1": 0.6757200080554984,
+      "labeled_per_class": [
+        23,
+        34,
+        36,
+        47,
+        17,
+        17,
+        42,
+        19,
+        39,
+        26
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 17.542,
+      "query_seconds": 10.975
+    },
+    {
+      "n_labeled": 400,
+      "labeled_indices_sha256": "146e603449937e05488c099f3a8b9ce21921b9f14c49fae2286c0f2ed2271603",
+      "test_accuracy": 0.7125095638867636,
+      "test_macro_f1": 0.6971019671537086,
+      "labeled_per_class": [
+        33,
+        38,
+        56,
+        60,
+        21,
+        28,
+        53,
+        24,
+        60,
+        27
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 18.552,
+      "query_seconds": 10.957
+    },
+    {
+      "n_labeled": 500,
+      "labeled_indices_sha256": "2baf308b5cf4815450fabc9ad555b4cd63af0b9c46546ed9cda0b4e3ab174f45",
+      "test_accuracy": 0.6457536342769702,
+      "test_macro_f1": 0.6259635076541701,
+      "labeled_per_class": [
+        42,
+        42,
+        77,
+        84,
+        26,
+        40,
+        66,
+        25,
+        68,
+        30
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 18.79,
+      "query_seconds": 0.0
+    }
+  ],
+  "pool_size": 18325,
+  "test_size": 5228,
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "pool_per_class": [
+    1519,
+    2182,
+    2022,
+    1749,
+    1830,
+    1505,
+    2034,
+    2197,
+    1701,
+    1586
+  ],
+  "wall_seconds": 146.82
+}
