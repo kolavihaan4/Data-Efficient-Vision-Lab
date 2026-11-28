@@ -1,0 +1,17 @@
+# Frozen protocol: docs/GEOGRAPHIC_HOLDOUT.md
+name = "geographic_fold0"
+dataset = "eurosat"
+strategies = ["random", "margin"]
+seeds = [0, 1, 2, 3, 4]
+
+[budget]
+initial = 100
+batch = 100
+final = 500
+
+[train]
+epochs = 6
+min_steps = 300
+batch_size = 32
+lr = 0.001
+weight_decay = 0.0005

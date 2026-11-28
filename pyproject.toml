@@ -12,10 +12,12 @@ dependencies = [
   "torchvision>=0.19",
   "numpy>=1.26",
   "scikit-learn>=1.4",
+  "scipy>=1.11",
   "matplotlib>=3.8",
 ]
 
 [project.optional-dependencies]
+geographic = ["rasterio>=1.4,<2", "pyproj>=3.7,<4"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
