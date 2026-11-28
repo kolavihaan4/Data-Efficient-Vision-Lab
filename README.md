@@ -10,18 +10,31 @@ counts as a result, too.
 
 ## Results
 
-On the [EuroSAT pilot](results/pilot/summary.md), at **300 labeled images**,
-margin sampling reached **61.20%** test accuracy, random reached **59.31%**,
-and k-center reached **46.56%**. This is **one seed**, so the pilot verifies
-the pipeline but does not establish a strategy advantage or label savings.
+### Five strategies, five seeds, up to 300 labels
 
-![EuroSAT pilot accuracy over 100, 200, and 300 labeled images for three strategies](results/pilot/curves.png)
+The [short EuroSAT benchmark](results/short_benchmark/summary.md) completed 25
+matched runs. At **300 labels**, margin sampling averaged **62.22%** accuracy,
+compared with **59.47%** for random selection. At **200 labels**, margin's
+mean macro F1 was **56.09%**, meeting the random baseline's **55.75%** at 300.
+That is an observed threshold crossing at one of the tested budgets, not a
+general 33% savings guarantee. Margin needed 300 labels to match random's accuracy.
 
-See the [results index](results/) for the raw records and the limits of each run.
-Verify the checked-in pilot and quickcheck evidence without downloading EuroSAT:
+![Mean EuroSAT accuracy versus labeled images for five strategies; shaded bands are one standard deviation over five seeds](results/short_benchmark/curves.png)
+
+[Macro F1 graph](results/short_benchmark/curves_macro_f1.png) ·
+[Accuracy report](results/short_benchmark/summary.md) ·
+[Macro F1 report](results/short_benchmark/summary_macro_f1.md)
+
+The bands show variability across seeds on the **same** split, not confidence
+intervals. The [pilot](results/pilot/summary.md) and
+[quickcheck](results/quickcheck/summary.md) each use a single seed and verify
+the real-data path. The 2,000-label study is a separate configuration.
+
+See the [results index](results/) for the underlying run records.
+Verify the checked-in runs without downloading EuroSAT:
 
 ```bash
-python3 scripts/verify_release.py --experiment pilot --experiment quickcheck
+python3 scripts/verify_release.py --experiment pilot --experiment quickcheck --experiment short_benchmark
 ```
 
 Explore completed runs in the browser:

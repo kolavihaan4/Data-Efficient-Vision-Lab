@@ -8,6 +8,8 @@ distinguish generated-image smoke tests, the real-data pilot, and the full bench
 | `smoke` | Verify training and reporting on generated images | Software check only |
 | `pilot` | Verify the real EuroSAT path cheaply (three strategies, one seed) | Exploratory only |
 | `quickcheck` | Verify the original short training schedule | One seed; not a benchmark |
+| [`short_benchmark`](short_benchmark/summary.md) | Compare five strategies at 100–300 labels with 60 minimum updates per round | 25 matched runs on one tile split |
+| `compute_sensitivity` | Repeat the short benchmark with 300 minimum updates per round | Separate comparison; same split, strategies and seeds |
 | `balanced` | Compare five strategies at matched budgets | Five matched seeds per strategy |
 | `imbalanced` / `noisy` | Stress-test labeling conditions | Evaluate separately from the baseline |
 

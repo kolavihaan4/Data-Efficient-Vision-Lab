@@ -1,0 +1,192 @@
+{
+  "experiment": "short_benchmark",
+  "protocol": {
+    "version": 1,
+    "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+    "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+    "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+    "class_names": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "label_counts": [
+      100,
+      200,
+      300
+    ],
+    "config": {
+      "name": "short_benchmark",
+      "dataset": "eurosat",
+      "budget": {
+        "initial": 100,
+        "batch": 100,
+        "final": 300
+      },
+      "pool": {
+        "test_fraction": 0.2,
+        "split_seed": 1234,
+        "imbalance_ratio": 1.0,
+        "label_noise": 0.0
+      },
+      "train": {
+        "epochs": 6,
+        "min_steps": 60,
+        "batch_size": 32,
+        "lr": 0.001,
+        "weight_decay": 0.0005
+      }
+    },
+    "backend": {
+      "device": "cpu",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "python": "3.12.14",
+      "machine": "arm64",
+      "torch_num_threads": 3
+    }
+  },
+  "strategy": "kcenter",
+  "seed": 1,
+  "config": {
+    "name": "short_benchmark",
+    "dataset": "eurosat",
+    "strategies": [
+      "random",
+      "least_confidence",
+      "margin",
+      "entropy",
+      "kcenter"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "budget": {
+      "initial": 100,
+      "batch": 100,
+      "final": 300
+    },
+    "pool": {
+      "test_fraction": 0.2,
+      "split_seed": 1234,
+      "imbalance_ratio": 1.0,
+      "label_noise": 0.0
+    },
+    "train": {
+      "epochs": 6,
+      "min_steps": 60,
+      "batch_size": 32,
+      "lr": 0.001,
+      "weight_decay": 0.0005
+    }
+  },
+  "pool_size": 21600,
+  "test_size": 5400,
+  "pool_per_class": [
+    2400,
+    2400,
+    2400,
+    2000,
+    2000,
+    1600,
+    2000,
+    2400,
+    2000,
+    2400
+  ],
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "environment": {
+    "device": "cpu",
+    "torch": "2.15.0",
+    "python": "3.12.14",
+    "platform": "macOS-27.3-arm64-arm-64bit"
+  },
+  "wall_seconds": 50.1,
+  "rounds": [
+    {
+      "n_labeled": 100,
+      "labeled_indices_sha256": "b41598a6f69ee7f114978885a7425fd567730e7b7d940d2b30d0d84a0f7d5f49",
+      "test_accuracy": 0.5370370370370371,
+      "test_macro_f1": 0.4729541436675845,
+      "labeled_per_class": [
+        9,
+        14,
+        12,
+        7,
+        12,
+        9,
+        3,
+        12,
+        12,
+        10
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 2.934,
+      "query_seconds": 14.671
+    },
+    {
+      "n_labeled": 200,
+      "labeled_indices_sha256": "17b91b1cce39b71bf5b690c9b344f9c11b3cfe712f743a422360cb2de3ee19f3",
+      "test_accuracy": 0.5698148148148148,
+      "test_macro_f1": 0.49449178464910765,
+      "labeled_per_class": [
+        23,
+        19,
+        21,
+        13,
+        25,
+        13,
+        6,
+        21,
+        22,
+        37
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 3.349,
+      "query_seconds": 14.818
+    },
+    {
+      "n_labeled": 300,
+      "labeled_indices_sha256": "40c975190027fcf09ad7f5f4cffdc9ccbb3ac7e0d41af1e59f417aa8086b9d44",
+      "test_accuracy": 0.5572222222222222,
+      "test_macro_f1": 0.48259074310476135,
+      "labeled_per_class": [
+        42,
+        25,
+        37,
+        15,
+        37,
+        16,
+        9,
+        31,
+        31,
+        57
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 3.481,
+      "query_seconds": 0.0
+    }
+  ]
+}

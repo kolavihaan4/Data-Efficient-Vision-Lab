@@ -1,0 +1,192 @@
+{
+  "experiment": "short_benchmark",
+  "protocol": {
+    "version": 1,
+    "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+    "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+    "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+    "class_names": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "label_counts": [
+      100,
+      200,
+      300
+    ],
+    "config": {
+      "name": "short_benchmark",
+      "dataset": "eurosat",
+      "budget": {
+        "initial": 100,
+        "batch": 100,
+        "final": 300
+      },
+      "pool": {
+        "test_fraction": 0.2,
+        "split_seed": 1234,
+        "imbalance_ratio": 1.0,
+        "label_noise": 0.0
+      },
+      "train": {
+        "epochs": 6,
+        "min_steps": 60,
+        "batch_size": 32,
+        "lr": 0.001,
+        "weight_decay": 0.0005
+      }
+    },
+    "backend": {
+      "device": "cpu",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "python": "3.12.14",
+      "machine": "arm64",
+      "torch_num_threads": 3
+    }
+  },
+  "strategy": "kcenter",
+  "seed": 3,
+  "config": {
+    "name": "short_benchmark",
+    "dataset": "eurosat",
+    "strategies": [
+      "random",
+      "least_confidence",
+      "margin",
+      "entropy",
+      "kcenter"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "budget": {
+      "initial": 100,
+      "batch": 100,
+      "final": 300
+    },
+    "pool": {
+      "test_fraction": 0.2,
+      "split_seed": 1234,
+      "imbalance_ratio": 1.0,
+      "label_noise": 0.0
+    },
+    "train": {
+      "epochs": 6,
+      "min_steps": 60,
+      "batch_size": 32,
+      "lr": 0.001,
+      "weight_decay": 0.0005
+    }
+  },
+  "pool_size": 21600,
+  "test_size": 5400,
+  "pool_per_class": [
+    2400,
+    2400,
+    2400,
+    2000,
+    2000,
+    1600,
+    2000,
+    2400,
+    2000,
+    2400
+  ],
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "environment": {
+    "device": "cpu",
+    "torch": "2.15.0",
+    "python": "3.12.14",
+    "platform": "macOS-27.3-arm64-arm-64bit"
+  },
+  "wall_seconds": 50.1,
+  "rounds": [
+    {
+      "n_labeled": 100,
+      "labeled_indices_sha256": "d42ba919c4bcf1f1248b532c0a9fcabc85ee98aaa1890c037109619aa2322292",
+      "test_accuracy": 0.5362962962962963,
+      "test_macro_f1": 0.5045818526971003,
+      "labeled_per_class": [
+        14,
+        10,
+        18,
+        6,
+        8,
+        7,
+        8,
+        7,
+        9,
+        13
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 2.928,
+      "query_seconds": 14.669
+    },
+    {
+      "n_labeled": 200,
+      "labeled_indices_sha256": "457bb723c771d71bf23748f14229d84296242e14006402e29bf54b5b4372615a",
+      "test_accuracy": 0.48703703703703705,
+      "test_macro_f1": 0.4360284606744906,
+      "labeled_per_class": [
+        24,
+        13,
+        24,
+        11,
+        25,
+        11,
+        9,
+        22,
+        19,
+        42
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 3.353,
+      "query_seconds": 14.656
+    },
+    {
+      "n_labeled": 300,
+      "labeled_indices_sha256": "97381cff71d94c66148c218608c87fe2ba19b2af54a03409175d87aadc79d240",
+      "test_accuracy": 0.5403703703703704,
+      "test_macro_f1": 0.4653079280505451,
+      "labeled_per_class": [
+        55,
+        17,
+        36,
+        19,
+        30,
+        15,
+        15,
+        29,
+        31,
+        53
+      ],
+      "labeled_wrong_fraction": 0.0,
+      "train_seconds": 3.481,
+      "query_seconds": 0.0
+    }
+  ]
+}

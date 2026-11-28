@@ -1,19 +1,515 @@
 {
   "runs": [
     {
-      "experiment": "pilot",
-      "strategy": "kcenter",
+      "experiment": "short_benchmark",
+      "strategy": "entropy",
       "seed": 0,
       "config": {
-        "name": "pilot",
+        "name": "short_benchmark",
         "dataset": "eurosat",
         "strategies": [
           "random",
+          "least_confidence",
           "margin",
+          "entropy",
           "kcenter"
         ],
         "seeds": [
-          0
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5003703703703704,
+          "test_macro_f1": 0.4550499837055117
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5238888888888888,
+          "test_macro_f1": 0.4958942726416152
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5018518518518519,
+          "test_macro_f1": 0.4596800449778532
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "entropy",
+      "seed": 1,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5370370370370371,
+          "test_macro_f1": 0.4729541436675845
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5794444444444444,
+          "test_macro_f1": 0.5592318018818808
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5692592592592592,
+          "test_macro_f1": 0.556986324379209
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "entropy",
+      "seed": 2,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5409259259259259,
+          "test_macro_f1": 0.5117823786324645
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.4985185185185185,
+          "test_macro_f1": 0.4804766067863716
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.49648148148148147,
+          "test_macro_f1": 0.4659954921138033
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "entropy",
+      "seed": 3,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5362962962962963,
+          "test_macro_f1": 0.5045818526971003
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5427777777777778,
+          "test_macro_f1": 0.521749668079049
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.47833333333333333,
+          "test_macro_f1": 0.4516412087376156
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "entropy",
+      "seed": 4,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5309259259259259,
+          "test_macro_f1": 0.49085619371555317
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5096296296296297,
+          "test_macro_f1": 0.47682144054924025
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5257407407407407,
+          "test_macro_f1": 0.4826455546884382
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "kcenter",
+      "seed": 0,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
         ],
         "budget": {
           "initial": 100,
@@ -93,19 +589,907 @@
       ]
     },
     {
-      "experiment": "pilot",
-      "strategy": "margin",
-      "seed": 0,
+      "experiment": "short_benchmark",
+      "strategy": "kcenter",
+      "seed": 1,
       "config": {
-        "name": "pilot",
+        "name": "short_benchmark",
         "dataset": "eurosat",
         "strategies": [
           "random",
+          "least_confidence",
           "margin",
+          "entropy",
           "kcenter"
         ],
         "seeds": [
-          0
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5370370370370371,
+          "test_macro_f1": 0.4729541436675845
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5698148148148148,
+          "test_macro_f1": 0.49449178464910765
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5572222222222222,
+          "test_macro_f1": 0.48259074310476135
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "kcenter",
+      "seed": 2,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5409259259259259,
+          "test_macro_f1": 0.5117823786324645
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.4737037037037037,
+          "test_macro_f1": 0.4306443986417916
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5661111111111111,
+          "test_macro_f1": 0.5129695172319085
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "kcenter",
+      "seed": 3,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5362962962962963,
+          "test_macro_f1": 0.5045818526971003
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.48703703703703705,
+          "test_macro_f1": 0.4360284606744906
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5403703703703704,
+          "test_macro_f1": 0.4653079280505451
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "kcenter",
+      "seed": 4,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5309259259259259,
+          "test_macro_f1": 0.49085619371555317
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.48277777777777775,
+          "test_macro_f1": 0.41571066675233964
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5014814814814815,
+          "test_macro_f1": 0.40213958858967735
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "least_confidence",
+      "seed": 0,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5003703703703704,
+          "test_macro_f1": 0.4550499837055117
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5188888888888888,
+          "test_macro_f1": 0.4835614495556345
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.49074074074074076,
+          "test_macro_f1": 0.45301348901542776
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "least_confidence",
+      "seed": 1,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5370370370370371,
+          "test_macro_f1": 0.4729541436675845
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5903703703703703,
+          "test_macro_f1": 0.5722991451861467
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5877777777777777,
+          "test_macro_f1": 0.5522692683349248
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "least_confidence",
+      "seed": 2,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5409259259259259,
+          "test_macro_f1": 0.5117823786324645
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5151851851851852,
+          "test_macro_f1": 0.5161391442230159
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5327777777777778,
+          "test_macro_f1": 0.5297815486627997
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "least_confidence",
+      "seed": 3,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5362962962962963,
+          "test_macro_f1": 0.5045818526971003
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5014814814814815,
+          "test_macro_f1": 0.47134804387617424
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5690740740740741,
+          "test_macro_f1": 0.5525600736439925
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "least_confidence",
+      "seed": 4,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5309259259259259,
+          "test_macro_f1": 0.49085619371555317
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5127777777777778,
+          "test_macro_f1": 0.4897390367057574
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5261111111111111,
+          "test_macro_f1": 0.49030342176512737
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "margin",
+      "seed": 0,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
         ],
         "budget": {
           "initial": 100,
@@ -185,19 +1569,417 @@
       ]
     },
     {
-      "experiment": "pilot",
-      "strategy": "random",
-      "seed": 0,
+      "experiment": "short_benchmark",
+      "strategy": "margin",
+      "seed": 1,
       "config": {
-        "name": "pilot",
+        "name": "short_benchmark",
         "dataset": "eurosat",
         "strategies": [
           "random",
+          "least_confidence",
           "margin",
+          "entropy",
           "kcenter"
         ],
         "seeds": [
-          0
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5370370370370371,
+          "test_macro_f1": 0.4729541436675845
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5785185185185185,
+          "test_macro_f1": 0.5659156146063781
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.6268518518518519,
+          "test_macro_f1": 0.6148566720200632
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "margin",
+      "seed": 2,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5409259259259259,
+          "test_macro_f1": 0.5117823786324645
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5568518518518518,
+          "test_macro_f1": 0.552106242946814
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.6372222222222222,
+          "test_macro_f1": 0.6245608168056862
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "margin",
+      "seed": 3,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5362962962962963,
+          "test_macro_f1": 0.5045818526971003
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.562037037037037,
+          "test_macro_f1": 0.5329822358817343
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.6125925925925926,
+          "test_macro_f1": 0.598385980151321
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "margin",
+      "seed": 4,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5309259259259259,
+          "test_macro_f1": 0.49085619371555317
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5983333333333334,
+          "test_macro_f1": 0.580212820911344
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.6222222222222222,
+          "test_macro_f1": 0.6070813021986725
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "random",
+      "seed": 0,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
         ],
         "budget": {
           "initial": 100,
@@ -273,6 +2055,398 @@
           "n_labeled": 300,
           "test_accuracy": 0.5931481481481482,
           "test_macro_f1": 0.5641030597267015
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "random",
+      "seed": 1,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5370370370370371,
+          "test_macro_f1": 0.4729541436675845
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.552962962962963,
+          "test_macro_f1": 0.4887841925289422
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5831481481481482,
+          "test_macro_f1": 0.535881517215055
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "random",
+      "seed": 2,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5409259259259259,
+          "test_macro_f1": 0.5117823786324645
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5690740740740741,
+          "test_macro_f1": 0.5419096263884742
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5990740740740741,
+          "test_macro_f1": 0.5549063880024477
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "random",
+      "seed": 3,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5362962962962963,
+          "test_macro_f1": 0.5045818526971003
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5764814814814815,
+          "test_macro_f1": 0.5347259826882371
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.5890740740740741,
+          "test_macro_f1": 0.5568919395057984
+        }
+      ]
+    },
+    {
+      "experiment": "short_benchmark",
+      "strategy": "random",
+      "seed": 4,
+      "config": {
+        "name": "short_benchmark",
+        "dataset": "eurosat",
+        "strategies": [
+          "random",
+          "least_confidence",
+          "margin",
+          "entropy",
+          "kcenter"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": {
+          "initial": 100,
+          "batch": 100,
+          "final": 300
+        },
+        "pool": {
+          "test_fraction": 0.2,
+          "split_seed": 1234,
+          "imbalance_ratio": 1,
+          "label_noise": 0
+        },
+        "train": {
+          "epochs": 6,
+          "min_steps": 60,
+          "batch_size": 32,
+          "lr": 0.001,
+          "weight_decay": 0.0005
+        }
+      },
+      "pool_size": 21600,
+      "test_size": 5400,
+      "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "protocol": {
+        "version": 1,
+        "source_sha256": "471b520371065096a1c1d9f478adcb84bafb3c2f283c0e7215a2c3ce0bf11485",
+        "pool_sha256": "f2a212e70c99c7860c956245b07f561d24ded377890534ff7f3ce0bd5661472a",
+        "test_sha256": "b852bcb963c1ceb7aef530b015668caee84a2fb4c5fa136de7564a3d3ab5870b",
+        "class_names": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "label_counts": [
+          100,
+          200,
+          300
+        ]
+      },
+      "environment": {
+        "device": "cpu"
+      },
+      "rounds": [
+        {
+          "n_labeled": 100,
+          "test_accuracy": 0.5309259259259259,
+          "test_macro_f1": 0.49085619371555317
+        },
+        {
+          "n_labeled": 200,
+          "test_accuracy": 0.5777777777777777,
+          "test_macro_f1": 0.557462574179383
+        },
+        {
+          "n_labeled": 300,
+          "test_accuracy": 0.6088888888888889,
+          "test_macro_f1": 0.5754738708400399
         }
       ]
     }
