@@ -4,13 +4,37 @@
 
 **Can a model reach the same accuracy with fewer labeled satellite images if it chooses which images to label next?**
 
-This lab compares five ways to select training images on EuroSAT. It measures test
-accuracy and macro F1 as the labeling budget grows. If random selection wins, that
-counts as a result, too.
+This lab measures how the choice of training images affects accuracy and macro F1
+as the labeling budget grows. V1 compares five selection methods on EuroSAT. V2
+tests the two main contenders on geographically separated images.
 
 ## Results
 
-### Five strategies, five seeds, up to 300 labels
+### V2: Does margin sampling still help on new locations?
+
+On three geographic folds of EuroSAT, the closest training and test tile centers
+were more than **25 km** apart. Five seeds per fold gave **15 matched pairs**
+(30 runs) comparing random selection with margin sampling, which picks images
+where the model's top two guesses are closest.
+
+| Result | Random | Margin |
+| --- | ---: | ---: |
+| Reached 70% accuracy by 500 labels | 2/15 | 8/15 |
+| Mean test accuracy at 500 labels | 66.71% | 69.06% |
+| Mean macro F1 at 500 labels | 63.05% | 66.20% |
+
+Margin beat random on final accuracy in 13 of 15 matched pairs, but the average
+gain varied by fold (+3.99, +2.91, and +0.14 percentage points). **This does not
+establish label savings:** in the only pair where both methods crossed 70%, both
+did so at 400 labels. The folds are from the same dataset, not independent studies.
+
+![V2 accuracy across label budgets on three geographic EuroSAT folds, with individual seeds and a 70 percent target](results/geographic/accuracy.png)
+
+[Results and run records](results/geographic/) ·
+[Frozen protocol and reproduction steps](docs/GEOGRAPHIC_HOLDOUT.md) ·
+[Research draft (not peer reviewed)](docs/GEOGRAPHIC_PAPER_DRAFT.md)
+
+### V1: Five strategies, five seeds, up to 300 labels
 
 The [short EuroSAT benchmark](results/short_benchmark/summary.md) completed 25
 matched runs. At **300 labels**, margin sampling averaged **62.22%** accuracy,
@@ -47,10 +71,12 @@ intervals. The [pilot](results/pilot/summary.md) and
 the real-data path. The full 2,000-label study is a separate configuration and has not been run.
 
 See the [results index](results/) for the underlying run records.
-Verify the checked-in runs without downloading EuroSAT:
+Verify the checked-in runs without downloading EuroSAT or retraining:
 
 ```bash
 python3 scripts/verify_release.py --experiment pilot --experiment quickcheck --experiment short_benchmark --experiment compute_sensitivity
+python3 scripts/report_geographic.py --runs results/geographic \
+  --audits results/geographic/split_audits.json --verify-only
 ```
 
 Explore completed runs in the browser:
@@ -101,9 +127,17 @@ to run one seed of the full configuration. An experiment saves each completed
 strategy/seed pair and can resume from those files. Use a new output directory
 when changing the protocol or moving between computers.
 
+### Reproduce V2 geographic holdout
+
+Follow the [V2 protocol](docs/GEOGRAPHIC_HOLDOUT.md#reproduce-the-split-audit) to
+build the geographic manifest from the separate EuroSAT-MS archive, audit the
+splits, and run folds 0–2. The imagery and tile coordinates are not included in
+the repository. To regenerate the chart and tables from the saved runs instead,
+use the command above without `--verify-only` after installing the project.
+
 ### Google Colab (optional CUDA runtime)
 
-The [Colab notebook](notebooks/run_on_colab.ipynb) uses the same CLI. From the
+The [Colab notebook](notebooks/run_on_colab.ipynb) uses the V1 CLI. From the
 repository root, run:
 
 ```bash
@@ -116,7 +150,7 @@ source ZIP when the notebook prompts for it. The ZIP contains source and experim
 settings only. Free GPUs and runtime duration are [not guaranteed](https://research.google.com/colaboratory/faq.html).
 Download completed run records before disconnecting.
 
-## How the comparison works
+## How the V1 comparison works
 
 ```mermaid
 flowchart LR
@@ -155,8 +189,9 @@ test a long-tailed pool and simulated annotator mistakes. They do not replace th
 
 ## What this does not prove
 
-- The split holds out random tiles by class, not entire regions. Accuracy on new
-  locations is not established, and nearby tiles may be correlated.
+- V1 holds out random tiles by class; nearby tiles may be correlated. V2 tests
+  spatially separated tiles on three EuroSAT folds, but does not establish
+  transfer to other datasets or regions outside the study.
 - A single seed can confirm the pipeline runs but cannot establish an advantage.
   Variability across seeds is not a confidence interval, and a difference is not
   automatically statistically significant.

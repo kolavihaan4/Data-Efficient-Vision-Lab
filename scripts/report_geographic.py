@@ -176,8 +176,13 @@ def main() -> None:
     p.add_argument("--runs", type=Path, default=Path(".check/geographic"))
     p.add_argument("--audits", type=Path, default=Path(".check/geographic_audits.json"))
     p.add_argument("--out", type=Path, default=Path(".check/geographic_report"))
+    p.add_argument("--verify-only", action="store_true", help="validate records without plotting")
     args = p.parse_args()
-    make_report(read_matrix(args.runs, args.audits), args.out)
+    matrix = read_matrix(args.runs, args.audits)
+    if args.verify_only:
+        print(f"Verified {len(matrix)} geographic run records across {len(FOLDS)} folds.")
+    else:
+        make_report(matrix, args.out)
 
 
 if __name__ == "__main__":

@@ -79,3 +79,7 @@ jobs:
         run: >-
           python scripts/verify_release.py --experiment pilot --experiment quickcheck
           --experiment short_benchmark --experiment compute_sensitivity
+      - name: Check the saved geographic holdout runs
+        run: >-
+          python scripts/report_geographic.py --runs results/geographic
+          --audits results/geographic/split_audits.json --verify-only

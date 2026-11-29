@@ -1,5 +1,11 @@
 # Changelog
 
+## Geographic holdout (V2)
+
+- Added a reproducible, 25 km-buffered geographic holdout on three EuroSAT folds.
+- Published all 30 random and margin runs, split audits, a chart, and a research draft.
+- Added a GitHub CI check for the saved geographic results that does not retrain models.
+
 ## Unreleased
 
 - Added a real-data pilot and clearer separation between software verification and benchmark claims.
