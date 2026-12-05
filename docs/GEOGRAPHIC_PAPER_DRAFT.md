@@ -158,11 +158,11 @@ protocol specified before evaluation.
 
 See the frozen [protocol and commands](GEOGRAPHIC_HOLDOUT.md) and the
 [complete per-fold and paired results](../results/geographic/summary.md).
-I requested the geographic follow-up and directed its scope. AI assistants helped
-implement the geographic split and analysis tools, run the experiments, and draft
-this report. I later requested a closer look at why the gain varied across
-folds. An AI assistant designed, ran, and verified the fourth-split class-mix
-experiment in response.
+I directed the original V2 geographic study and did most of the testing and
+experiment runs for folds 0–2. I used AI assistance for parts of the code,
+some experimental work, and drafting the report. After those runs, I asked
+why the results varied across folds. An AI assistant designed, ran, and
+verified the separate fold 3 class-mix experiment.
 
 The repository includes code and derived statistics. The original imagery and
 tile locations are excluded. This is a draft for my review and has not been
