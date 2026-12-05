@@ -154,6 +154,32 @@ def make_report(matrix: dict, out: Path) -> None:
     fig.tight_layout()
     fig.savefig(out / "accuracy.png", dpi=170)
     plt.close(fig)
+    fig, ax = plt.subplots(figsize=(7, 6.8))
+    ax.axis("off")
+    ax.set_title("First label budget to reach 70% test accuracy", pad=14, weight="bold")
+    rows = [
+        [str(fold), str(seed), random or "Not reached", margin or "Not reached"]
+        for fold, seed, random, margin, _, _ in pairs
+    ]
+    table = ax.table(
+        cellText=rows, colLabels=["Fold", "Seed", "Random", "Margin"],
+        cellLoc="center", bbox=[0, 0.05, 1, 0.94],
+    )
+    for (row, col), cell in table.get_celld().items():
+        cell.set_edgecolor("white")
+        if row == 0:
+            cell.set_facecolor("#193b50")
+            cell.set_text_props(color="white", weight="bold")
+        elif col >= 2 and rows[row - 1][col] != "Not reached":
+            cell.set_facecolor("#b6dfcf")
+            cell.set_text_props(weight="bold")
+        else:
+            cell.set_facecolor("#edf1f4" if (row - 1) // 5 % 2 == 0 else "#f7f8fa")
+    ax.text(0, 0, "Not reached = below 70% at every tested budget through 500 labels.",
+            transform=ax.transAxes, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out / "paired_thresholds.png", dpi=170)
+    plt.close(fig)
     summary += curve + [
         "",
         "## Paired runs",

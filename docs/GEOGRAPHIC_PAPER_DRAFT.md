@@ -79,6 +79,13 @@ five seeds for the corresponding method on each fold. The dotted line
 marks the prespecified 70% accuracy threshold. The seed lines are not
 confidence intervals.*
 
+![First budget reaching 70% accuracy for random and margin sampling in all 15 fold and seed pairs](../results/geographic/paired_thresholds.png)
+
+*Figure 2. Each row compares methods starting from the same labeled images.
+Numbers give the first observed crossing. “Not reached” means accuracy stayed
+below 70% at all five tested budgets. Exact values are also available in the
+[paired results table](../results/geographic/summary.md#paired-runs).*
+
 ## Limits and next experiment
 
 These are three specific partitions of the same dataset, not three
@@ -89,7 +96,9 @@ not an exact geodesic. We did not isolate the numeric effect of geography
 relative to v1: the split composition and budgets also differ. The capped,
 discrete label budgets cannot establish what happens above 500 labels or
 between measurement points. The result does not establish annotation-time
-savings or transfer outside the sampled European data. A future experiment
+savings or transfer outside the sampled European data. Fold 2 showed the smallest final accuracy gain (+0.14 percentage points).
+The present experiments do not identify why the advantage varied across folds.
+A future experiment
 could test a separate dataset or fully held-out country, with a new
 protocol specified before evaluation.
 
