@@ -1,0 +1,205 @@
+{
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "split": {
+    "fold": 3,
+    "projection": "EPSG:3035",
+    "cell_size_m": 100000,
+    "buffer_m": 25000,
+    "minimum_center_distance_m": 25000.306,
+    "manifest_sha256": "f343591d22f4de111c60a5be5a707c97e6ed33b9212431915fa6fdd042f50414",
+    "pool_ids_sha256": "51b4fea0f5c4553c38c63fa920ddcba47d2ca08be43125a2a35b294a2bdadc14",
+    "test_ids_sha256": "b15983f0130522d211b8c72abc71641f91bfedd0fe38118a1bb3a9425500e49e",
+    "buffer_excluded": 2037,
+    "duplicate_excluded": 0,
+    "pool_per_class": [
+      2443,
+      1957,
+      2639,
+      1857,
+      1888,
+      1349,
+      1800,
+      2385,
+      1727,
+      2553
+    ],
+    "test_per_class": [
+      337,
+      778,
+      311,
+      423,
+      426,
+      499,
+      446,
+      361,
+      500,
+      284
+    ]
+  },
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "seeds": [
+    {
+      "seed": 0,
+      "random_correct": [
+        103,
+        353,
+        51,
+        40,
+        325,
+        45,
+        138,
+        167,
+        181,
+        266
+      ],
+      "margin_correct": [
+        120,
+        15,
+        51,
+        229,
+        178,
+        56,
+        24,
+        270,
+        107,
+        275
+      ],
+      "fold0_weighted_gain_pp": -2.473514381700228,
+      "fold2_weighted_gain_pp": -0.8951452843648363,
+      "difference_pp": -1.5783690973353917
+    },
+    {
+      "seed": 1,
+      "random_correct": [
+        131,
+        670,
+        59,
+        51,
+        360,
+        89,
+        1,
+        160,
+        122,
+        185
+      ],
+      "margin_correct": [
+        116,
+        666,
+        65,
+        55,
+        245,
+        155,
+        96,
+        272,
+        200,
+        56
+      ],
+      "fold0_weighted_gain_pp": 0.5068717064747607,
+      "fold2_weighted_gain_pp": -6.166621968814494,
+      "difference_pp": 6.673493675289254
+    },
+    {
+      "seed": 2,
+      "random_correct": [
+        109,
+        612,
+        91,
+        17,
+        376,
+        5,
+        57,
+        148,
+        253,
+        231
+      ],
+      "margin_correct": [
+        112,
+        607,
+        68,
+        61,
+        187,
+        159,
+        33,
+        330,
+        218,
+        4
+      ],
+      "fold0_weighted_gain_pp": -5.204751174118966,
+      "fold2_weighted_gain_pp": -13.897764030231613,
+      "difference_pp": 8.693012856112647
+    },
+    {
+      "seed": 3,
+      "random_correct": [
+        138,
+        605,
+        53,
+        133,
+        354,
+        25,
+        29,
+        108,
+        74,
+        246
+      ],
+      "margin_correct": [
+        126,
+        602,
+        49,
+        161,
+        255,
+        154,
+        23,
+        258,
+        213,
+        44
+      ],
+      "fold0_weighted_gain_pp": 0.7101473795164119,
+      "fold2_weighted_gain_pp": -8.47114752809988,
+      "difference_pp": 9.181294907616293
+    },
+    {
+      "seed": 4,
+      "random_correct": [
+        79,
+        158,
+        76,
+        12,
+        350,
+        0,
+        24,
+        224,
+        203,
+        275
+      ],
+      "margin_correct": [
+        75,
+        604,
+        57,
+        81,
+        243,
+        151,
+        183,
+        250,
+        271,
+        70
+      ],
+      "fold0_weighted_gain_pp": 4.8493949593111605,
+      "fold2_weighted_gain_pp": -5.661947782116042,
+      "difference_pp": 10.511342741427203
+    }
+  ],
+  "mean_difference_pp": 6.696155016622001
+}

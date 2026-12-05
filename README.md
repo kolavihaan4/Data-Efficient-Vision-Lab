@@ -34,6 +34,8 @@ did so at 400 labels. The folds are from the same dataset, not independent studi
 [Frozen protocol and reproduction steps](docs/GEOGRAPHIC_HOLDOUT.md) ·
 [Research draft (not peer reviewed)](docs/GEOGRAPHIC_PAPER_DRAFT.md)
 
+A [follow-up on a fourth geographic split](docs/GEOGRAPHIC_PAPER_DRAFT.md#v2-follow-up-could-the-mix-of-land-cover-classes-explain-fold-2) tested how much the mix of land-cover classes can change the measured advantage. Changing only the class weights shifted the comparison by 6.70 percentage points for a separate logistic-regression model.
+
 ### V1: Five strategies, five seeds, up to 300 labels
 
 The [short EuroSAT benchmark](results/short_benchmark/summary.md) completed 25

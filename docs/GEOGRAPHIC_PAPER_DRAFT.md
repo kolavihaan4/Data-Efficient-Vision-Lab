@@ -86,6 +86,55 @@ Numbers give the first observed crossing. “Not reached” means accuracy staye
 below 70% at all five tested budgets. Exact values are also available in the
 [paired results table](../results/geographic/summary.md#paired-runs).*
 
+## V2 follow-up: could the mix of land-cover classes explain fold 2?
+
+One explanation is that margin sampling helps certain classes more, and fold 2
+contains fewer of those classes. The saved CNN runs include class counts and
+overall accuracy, but do not retain the predictions needed to measure each
+class's contribution directly.
+
+We can still check a simple version of this explanation against the original
+results. Suppose the five-seed mean gain within each class were the same on
+folds 0 and 2 and were zero or positive for every class. Each class's share
+on fold 2 is at least 0.4095 times its share on fold 0. Since overall accuracy
+is a class-share-weighted average of class recalls, fold 2's gain would then
+have to be at least 0.4095 × 3.987 = **1.63 percentage points**. The observed
+gain was **0.14 points**. Class mix alone with stable, nonnegative class gains
+cannot reproduce these two measured means. Negative gains for some classes,
+changes in within-class performance, and run-to-run variation remain possible.
+This is an arithmetic check on observed means, not a population-level test.
+
+Before running fold 3, we [recorded a directional prediction](CLASS_MIX_FOLLOWUP.md):
+weighting the same predictions to match fold 0's class mix would give a larger
+margin-minus-random accuracy gain than matching fold 2's mix. We used a separate
+logistic-regression classifier with local RGB means and standard deviations.
+Its test set contained 4,365 tiles across all ten classes. The closest training
+and test tile centers were more than 25 km apart. We kept each method’s predictions
+fixed and calculated accuracy twice from its per-class correct counts.
+
+| Paired seed | Gain with fold 0 weights (pp) | Gain with fold 2 weights (pp) | Difference (pp) |
+| --- | ---: | ---: | ---: |
+| 0 | -2.47 | -0.90 | -1.58 |
+| 1 | +0.51 | -6.17 | +6.67 |
+| 2 | -5.20 | -13.90 | +8.69 |
+| 3 | +0.71 | -8.47 | +9.18 |
+| 4 | +4.85 | -5.66 | +10.51 |
+| **Mean** | **-0.32** | **-7.02** | **+6.70** |
+
+Four of five seeds followed the predicted direction. On average the class mix
+changed the measured advantage by **6.70 percentage points**. Random sampling
+had higher mean accuracy under both weightings. The positive difference means
+margin did less poorly under fold 0 weights. It shows that class mix can shift
+the comparison even with identical predictions across the two weightings.
+The probe uses a different model, so its 6.70-point change cannot be assigned
+as the cause of the original CNN's 3.85-point difference. These five paired
+seeds describe one geographic test split.
+
+[Per-class counts and run records](../results/geographic/class_mix_fold3.json).
+To reproduce after building the original manifest, run
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_class_mix.py --data-dir data --out .check/class_mix_fold3.json`
+from the repository root with the package installed.
+
 ## Limits and next experiment
 
 These are three specific partitions of the same dataset, not three
@@ -97,7 +146,7 @@ relative to v1: the split composition and budgets also differ. The capped,
 discrete label budgets cannot establish what happens above 500 labels or
 between measurement points. The result does not establish annotation-time
 savings or transfer outside the sampled European data. Fold 2 showed the smallest final accuracy gain (+0.14 percentage points).
-The present experiments do not identify why the advantage varied across folds.
+The follow-up isolates one possible contribution in a separate model.
 A future experiment
 could test a separate dataset or fully held-out country, with a new
 protocol specified before evaluation.
@@ -109,7 +158,8 @@ See the frozen [protocol and commands](GEOGRAPHIC_HOLDOUT.md) and the
 Only code and derived statistics are included; imagery and tile locations
 are not redistributed. Vihaan Kola requested the geographic follow-up and
 directed its scope. AI assistants helped implement the split and analysis
-tools, run the experiments, and draft this report. This draft is for
+tools, run the experiments, and draft this report. At Vihaan’s request an AI assistant designed, ran,
+and verified the fold 3 class-mix follow-up. This draft is for
 Vihaan's review and has not been submitted or peer reviewed.
 
 ## References
