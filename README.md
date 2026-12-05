@@ -30,11 +30,16 @@ did so at 400 labels. The folds are from the same dataset, not independent studi
 
 ![V2 accuracy across label budgets on three geographic EuroSAT folds, with individual seeds and a 70 percent target](results/geographic/accuracy.png)
 
-[Results and run records](results/geographic/) ·
+[All 15 paired outcomes](results/geographic/summary.md#paired-runs) ·
 [Frozen protocol and reproduction steps](docs/GEOGRAPHIC_HOLDOUT.md) ·
 [Research draft (not peer reviewed)](docs/GEOGRAPHIC_PAPER_DRAFT.md)
 
-A [follow-up on a fourth geographic split](docs/GEOGRAPHIC_PAPER_DRAFT.md#v2-follow-up-could-the-mix-of-land-cover-classes-explain-fold-2) tested how much the mix of land-cover classes can change the measured advantage. Changing only the class weights shifted the comparison by 6.70 percentage points for a separate logistic-regression model.
+A follow-up used a separate logistic-regression classifier on a fourth geographic
+split. With predictions held fixed, changing the land-cover class weights from
+fold 2's mix to fold 0's narrowed random sampling's average lead from **7.02
+to 0.32 percentage points**. The 6.70-point swing shows how the same predictions
+can yield different comparisons. The cause of the original CNN's smaller gain
+on fold 2 remains open. [Follow-up results](docs/GEOGRAPHIC_PAPER_DRAFT.md#v2-follow-up-could-the-mix-of-land-cover-classes-explain-fold-2)
 
 ### V1: Five strategies, five seeds, up to 300 labels
 
@@ -79,9 +84,10 @@ Verify the checked-in runs without downloading EuroSAT or retraining:
 python3 scripts/verify_release.py --experiment pilot --experiment quickcheck --experiment short_benchmark --experiment compute_sensitivity
 python3 scripts/report_geographic.py --runs results/geographic \
   --audits results/geographic/split_audits.json --verify-only
+python scripts/verify_class_mix.py
 ```
 
-Explore completed runs in the browser:
+Explore the V1 runs in the browser:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
@@ -134,8 +140,9 @@ when changing the protocol or moving between computers.
 Follow the [V2 protocol](docs/GEOGRAPHIC_HOLDOUT.md#reproduce-the-split-audit) to
 build the geographic manifest from the separate EuroSAT-MS archive, audit the
 splits, and run folds 0–2. The imagery and tile coordinates are not included in
-the repository. To regenerate the chart and tables from the saved runs instead,
-use the command above without `--verify-only` after installing the project.
+the repository. To regenerate both V2 CNN figures and the results table from the saved records,
+run the geographic verification command above without `--verify-only` after installing
+the project. The files appear under `.check/geographic_report/` by default.
 
 ### Google Colab (optional CUDA runtime)
 

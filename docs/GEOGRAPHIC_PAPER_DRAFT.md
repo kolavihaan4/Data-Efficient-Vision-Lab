@@ -1,6 +1,6 @@
 # Does margin sampling still help on geographically held-out EuroSAT images?
 
-*Data-Efficient Vision Lab v2 · Research draft for review · November 2026*
+*Data-Efficient Vision Lab v2 · Research draft for review · November 2026, revised December 2026*
 
 ## Abstract
 
@@ -14,6 +14,9 @@ random sampling. In seven pairs only margin reached the target; in one
 only random did. Both methods reached it in just one pair, at the same
 budget of 400 labels. These results favor margin on target attainment
 within the tested budget, but do not establish how many labels it saves.
+In a follow-up with a separate logistic-regression model on a fourth partition,
+changing the land-cover class weights while holding predictions fixed narrowed
+random sampling’s mean lead from 7.02 to 0.32 percentage points.
 
 ## Question and motivation
 
@@ -137,18 +140,18 @@ from the repository root with the package installed.
 
 ## Limits and next experiment
 
-These are three specific partitions of the same dataset, not three
-independently sampled geographic studies. Training pools can overlap
+The primary CNN comparison uses three partitions of the same dataset. The
+fourth partition in the class-mix follow-up also comes from EuroSAT. Training pools can overlap
 across folds, and patches may share acquisition conditions or regional
 patterns beyond 25 km. The distance is measured in a map projection,
 not an exact geodesic. We did not isolate the numeric effect of geography
 relative to v1: the split composition and budgets also differ. The capped,
 discrete label budgets cannot establish what happens above 500 labels or
 between measurement points. The result does not establish annotation-time
-savings or transfer outside the sampled European data. Fold 2 showed the smallest final accuracy gain (+0.14 percentage points).
+savings or transfer outside the sampled European data. Fold 2 showed the
+smallest final accuracy gain (+0.14 percentage points).
 The follow-up isolates one possible contribution in a separate model.
-A future experiment
-could test a separate dataset or fully held-out country, with a new
+A future experiment could test a separate dataset or fully held-out country, with a new
 protocol specified before evaluation.
 
 ## Reproducibility and contributions
@@ -158,8 +161,8 @@ See the frozen [protocol and commands](GEOGRAPHIC_HOLDOUT.md) and the
 Only code and derived statistics are included; imagery and tile locations
 are not redistributed. Vihaan Kola requested the geographic follow-up and
 directed its scope. AI assistants helped implement the split and analysis
-tools, run the experiments, and draft this report. At Vihaan’s request an AI assistant designed, ran,
-and verified the fold 3 class-mix follow-up. This draft is for
+tools, run the experiments, and draft this report. At Vihaan’s request an AI assistant designed,
+ran, and verified the fold 3 class-mix follow-up. This draft is for
 Vihaan's review and has not been submitted or peer reviewed.
 
 ## References

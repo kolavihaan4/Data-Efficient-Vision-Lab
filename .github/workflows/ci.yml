@@ -83,3 +83,5 @@ jobs:
         run: >-
           python scripts/report_geographic.py --runs results/geographic
           --audits results/geographic/split_audits.json --verify-only
+      - name: Recompute the class-mix follow-up from per-class counts
+        run: python scripts/verify_class_mix.py

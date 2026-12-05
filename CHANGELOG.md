@@ -3,7 +3,8 @@
 ## Geographic holdout (V2)
 
 - Added a reproducible, 25 km-buffered geographic holdout on three EuroSAT folds.
-- Published all 30 random and margin runs, split audits, a chart, and a research draft.
+- Published all 30 random and margin runs, split audits, learning curves, a chart of all 15 paired threshold outcomes, and the research draft.
+- Tested land-cover class weighting on a fourth split with a separate classifier. Published per-class counts and an offline verification command.
 - Added a GitHub CI check for the saved geographic results that does not retrain models.
 
 ## Unreleased
