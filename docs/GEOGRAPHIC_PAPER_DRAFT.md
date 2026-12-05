@@ -158,8 +158,8 @@ protocol specified before evaluation.
 
 See the frozen [protocol and commands](GEOGRAPHIC_HOLDOUT.md) and the
 [complete per-fold and paired results](../results/geographic/summary.md).
-I directed the original V2 geographic study and did most of the testing and
-experiment runs for folds 0–2. I used AI assistance for parts of the code,
+I led the original V2 geographic study, ran the experiments, and tested the
+results for folds 0–2. I used AI assistance for parts of the code,
 some experimental work, and drafting the report. After those runs, I asked
 why the results varied across folds. An AI assistant designed, ran, and
 verified the separate fold 3 class-mix experiment.
